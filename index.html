@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Department — Creative Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0f1117;
+            --bg-card: #1a1d28;
+            --accent-gold: #b8956a;
+            --text-primary: #e4e4e7;
+            --text-secondary: #a1a1aa;
+            --border-color: #2d3748;
+            --success: #10b981;
+            --in-progress: #3b82f6;
+            --todo: #6b7280;
+            --crown-blue: #1e3a8a;
+            --crown-gold: #d4af37;
+            --shirtsy-black: #000000;
+            --shirtsy-white: #ffffff;
+            --goodneon-black: #0a0a0a;
+            --goodneon-neon: #00ff00;
+            --lux-black: #111827;
+            --lux-charcoal: #374151;
+            --lux-gold: #b8956a;
+            --lux-ivory: #f5f5f0;
+            --reclaimed-primary: #dc2626;
+            --coconut-coral: #f97316;
+            --coconut-turquoise: #06b6d4;
+            --coconut-sand: #fef3c7;
+            --virtus-navy: #1e40af;
+            --virtus-white: #ffffff;
+            --virtus-gray: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(15, 17, 23, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Header */
+        .header {
+            padding: 8rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(15, 17, 23, 0.9) 0%, rgba(26, 29, 40, 0.9) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(184, 149, 106, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .header-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #e6c28c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .header-subtitle span {
+            padding: 0.5rem 1rem;
+            background-color: var(--bg-card);
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+        }
+
+        .dept-head {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            border: 2px dashed var(--border-color);
+            margin-top: 2rem;
+        }
+
+        .dept-head i {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title i {
+            color: var(--accent-gold);
+        }
+
+        /* Brand Vault */
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .brand-card {
+            background-color: var(--bg-card);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent-gold);
+        }
+
+        .brand-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-gold), transparent);
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .brand-visual {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+        }
+
+        .color-swatches {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.2);
+        }
+
+        .brand-tone {
+            margin: 1rem 0;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .brand-rule {
+            padding: 1rem;
+            background-color: rgba(184, 149, 106, 0.1);
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 0 5px 5px 0;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Org Chart */
+        .org-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .dept-head-card {
+            background-color: var(--bg-card);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px dashed var(--accent-gold);
+            text-align: center;
+            margin-bottom: 3rem;
+            width: 300px;
+        }
+
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .agent-card {
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .agent-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sub-agent {
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .agent-cost {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Cross-Department */
+        .connections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .connection-card {
+            background-color: var(--bg-card);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            text-align: center;
+        }
+
+        .connection-card::before {
+            content: '→';
+            position: absolute;
+            right: -1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+        }
+
+        .connection-card:last-child::before {
+            display: none;
+        }
+
+        .connection-from {
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .connection-to {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--border-color);
+            transform: translateX(-50%);
+        }
+
+        .phase {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 50%;
+            padding: 1.5rem;
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .phase:nth-child(odd) {
+            left: 0;
+        }
+
+        .phase:nth-child(even) {
+            left: 50%;
+        }
+
+        .phase::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background-color: var(--bg-primary);
+            border: 3px solid var(--accent-gold);
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+
+        .phase:nth-child(odd)::before {
+            right: -40px;
+        }
+
+        .phase:nth-child(even)::before {
+            left: -40px;
+        }
+
+        .phase-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-gold);
+        }
+
+        .phase-status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            background-color: var(--todo);
+            color: white;
+        }
+
+        /* Priority Tracker */
+        .priority-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .priority-item {
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .priority-number {
+            width: 30px;
+            height: 30px;
+            background-color: var(--accent-gold);
+            color: var(--bg-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .priority-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background-color: var(--todo);
+            color: white;
+        }
+
+        /* Design Rules */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .rule-card {
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .rule-card::before {
+            content: '⚡';
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+        }
+
+        /* Dependencies */
+        .deps-list {
+            margin-top: 2rem;
+        }
+
+        .dep-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .dep-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+        }
+
+        .footer-powered {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-updated {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 2.5rem;
+            }
+            
+            .header-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .brand-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .phase {
+                width: calc(100% - 60px);
+                left: 60px !important;
+            }
+            
+            .phase:nth-child(odd)::before,
+            .phase:nth-child(even)::before {
+                left: -40px;
+            }
+            
+            .connection-card::before {
+                display: none;
+            }
+            
+            .agents-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Design Department</a>
+            <div class="nav-links">
+                <a href="#brand-vault" class="nav-link">Brand Vault</a>
+                <a href="#structure" class="nav-link">Structure</a>
+                <a href="#connections" class="nav-link">Connections</a>
+                <a href="#timeline" class="nav-link">Timeline</a>
+                <a href="#priorities" class="nav-link">Priorities</a>
+                <a href="#rules" class="nav-link">Rules</a>
+                <a href="#dependencies" class="nav-link">Dependencies</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header-title">Design Department — Creative Engine</h1>
+            <div class="header-subtitle">
+                <span>Image</span>
+                <span>Document</span>
+                <span>UI/UX</span>
+                <span>Website</span>
+            </div>
+            <div class="dept-head">
+                <i class="fas fa-palette"></i>
+                <span>Department Head: TBD 🎨 (New Hire)</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Brand Vault -->
+    <section id="brand-vault" class="section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-landmark"></i> The Brand Vault 🏛️</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: var(--text-secondary);">The CENTERPIECE — 7 brand identity cards, one per business</p>
+            
+            <div class="brand-grid">
+                <!-- Crown Office Supplies -->
+                <div class="brand-card">
+                    <h3 class="brand-name">Crown Office Supplies</h3>
+                    <div class="brand-visual">Visual: Clean, professional, catalog</div>
+                    <div class="color-swatches">
+                        <div class="color-swatch" style="background-color: var(--crown-blue);" title="Royal Blue"></div>
+                        <div class="color-swatch" style="background-color: var(--crown-gold);" title="Gold"></div>
+                        <div class="color-swatch" style="background-color: var(--virtus-white);" title="White"></div>
+                    </div>
+                    <div class="brand-tone">Tone: Trustworthy, direct, warm</div>
+                    <div class="brand-rule">Key rule: Product clarity > aesthetics</div>
+                </div>
+
+                <!-- Shirtsy -->
+                <div class="brand-card">
+                    <h3 class="brand-name">Shirtsy</h3>
+                    <div class="brand-visual">Visual: Bold, dark, expressive</div>
+                    <div class="color-swatches">
+                        <div class="color-swatch" style="background-color: var(--shirtsy-black);" title="Black"></div>
+                        <div class="color-swatch" style="background-color: var(--shirtsy-white); border: 1px solid var(--border-color);" title="White"></div>
+                        <div class="color-swatch" style="background: linear-gradient(45deg, #ff0000, #00ff00, #0000ff);" title="Color Pops"></div>
+                    </div>
+                    <div class="brand-tone">Tone: Confident, creative, direct</div>
+                    <div class="brand-rule">Key rule: Design is the hero</div>
+                </div>
+
+                <!-- GoodNeon -->
+                <div class="brand-card">
+                    <h3 class="brand-name">GoodNeon</h3>
+                    <div class="brand-visual">Visual: Moody, atmospheric, glowing</div>
+                    <div class="color-swatches">
+                        <div class="color-swatch" style="background-color: var(--goodneon-black);" title="Deep Black"></div>
+                        <div class="color-swatch" style="background-color: var(--goodneon-neon);" title="Neon Green"></div>
+                        <div class="color-swatch" style="background-color: #ff00ff;" title="Neon Pink"></div>
+                    </div>
+                    <div class="brand-tone">Tone: Creative, inspiring, savvy</div>
+                    <div class="brand-rule">Key rule: Sign is always the hero</div>
+                </div>
+
+                <!-- Lux Neon Art Gallery -->
+                <div class="brand-card">
+                    <h3 class="brand-name">Lux Neon Art Gallery</h3>
+                    <div class="brand-visual">Visual: Luxury, editorial, minimal</div>
+                    <div class="color-swatches">
+                        <div class="color-swatch" style="background-color: var(--lux-black);" title="Black"></div>
+                        <div class="color-swatch" style="background-color: var(--lux-charcoal);" title="Charcoal"></div>
+                        <div class="color-swatch" style="background-color: var(--lux-gold);" title="Gold"></div>
+                        <div class="color-swatch" style="background-color: var(--lux-ivory); border: 1px solid var(--border-color);" title="Ivory"></div>
+                    </div>
+                    <div class="brand-tone">Tone: Sophisticated, warm, elevated</div>
+                    <div class="brand-rule">Key rule: No clutter, ever</div>
+                </div>
+
+                <!-- Reclaimed Closet -->
+                <div class="brand-card">
+                    <h3 class="brand-name">Reclaimed Closet</h3>
+                    <div class="brand-visual">Visual: Energetic, athletic, graphic</div>
+                    <div class="color-swatches">
+                        <div class="color-swatch" style="background-color: var(--reclaimed-primary);" title="Team Red"></div>
+                        <div class="color-swatch" style="background-color: #2563eb;" title="Team Blue"></div>
+                        <div class="color-swatch" style="background-color: #16a34a;" title="Team Green"></div>
+                    </div>
+                    <div class="brand-tone">Tone: Fan-first, celebratory, inclusive</div>
+                    <div class="brand-rule">Key rule: Show product being worn</div>
+                </div>
+
+                <!-- Coconut Bikini -->
+                <div class="brand-card">
+                    <h3 class="brand-name">Coconut Bikini</h3>
+                    <div class="brand-visual">Visual: Golden, warm, tropical</div>
+                    <div class="color-swatches">
+                        <div class="color-swatch" style="background-color: var(--coconut-coral);" title="Coral"></div>
+                        <div class="color-swatch" style="background-color: var(--coconut-turquoise);" title="Turquoise"></div>
+                        <div class="color-swatch" style="background-color: var(--coconut-sand); border: 1px solid var(--border-color);" title="Sandy Neutral"></div>
+                    </div>
+                    <div class="brand-tone">Tone: Playful, confident, body-positive</div>
+                    <div class="brand-rule">Key rule: No winter imagery, ever</div>
+                </div>
+
+                <!-- Virtus Realty Group -->
+                <div class="brand-card">
+                    <h3 class="brand-name">Virtus Realty Group</h3>
+                    <div class="brand-visual">Visual: Clean, trustworthy, coastal</div>
+                    <div class="color-swatches">
+                        <div class="color-swatch" style="background-color: var(--virtus-navy);" title="Navy"></div>
+                        <div class="color-swatch" style="background-color: var(--virtus-white); border: 1px solid var(--border-color);" title="White"></div>
+                        <div class="color-swatch" style="background-color: var(--virtus-gray);" title="Light Gray"></div>
+                    </div>
+                    <div class="brand-tone">Tone: Expert, calm, relationship-first</div>
+                    <div class="brand-rule">Key rule: Professional photos only</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Department Structure -->
+    <section id="structure" class="section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-sitemap"></i> Department Structure</h2>
+            
+            <div class="org-chart">
+                <div class="dept-head-card">
+                    <h3 style="color: var(--accent-gold); margin-bottom: 0.5rem;">Department Head</h3>
+                    <div style="font-size: 1.2rem;">TBD 🎨</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">(New Hire)</div>
+                </div>
+
+                <div class="agents-grid">
+                    <!-- Image Generation Agent -->
+                    <div class="agent-card">
+                        <h4 class="agent-title"><i class="fas fa-image"></i> Image Generation Agent 🖼️</h4>
+                        <div class="sub-agent">
+                            <span>Product Mockup Generator</span>
+                            <span class="agent-tag" style="background-color: var(--in-progress); color: white; padding: 0.2rem 0.5rem; border-radius: 3px; font-size: 0.8rem;">GPT-5 mini</span>
+                        </div>
+                        <div class="sub-agent">
+                            <span>Social Content Creator</span>
+                            <span class="agent-tag" style="background-color: var(--in-progress); color: white; padding: 0.2rem 0.5rem; border-radius: 3px; font-size: 0.8rem;">GPT-5 mini</span>
+                        </div>
+                        <div class="sub-agent">
+                            <span>Email & Ad Banner Designer</span>
+                            <span class="agent-tag" style="background-color: var(--in-progress); color: white; padding: 0.2rem 0.5rem; border-radius: 3px; font-size: 0.8rem;">GPT-5 mini</span>
+                        </div>
+                        <div class="sub-agent">
+                            <span>Lifestyle & Brand Photography Director</span>
+                            <span class="agent-tag" style="background-color: var(--in-progress); color: white; padding: 0.2rem 0.5rem; border-radius: 3px; font-size: 0.8rem;">GPT-5 mini</span>
+                        </div>
+                    </div>
+
+                    <!-- Document Design Agent -->
+                    <div class="agent-card">
+                        <h4 class="agent-title"><i class="fas fa-file-alt"></i> Document Design Agent 📄</h4>
+                        <div class="sub-agent">
+                            <span>Sales Proposal & Pitch Deck Builder</span>
+                            <span class="agent-tag" style="background-color: var(--in-progress); color: white; padding: 0.2rem 0.5rem; border-radius: 3px; font-size: 0.8rem;">GPT-5 mini</span>
+                        </div>
+                        <div class="sub-agent">
+                            <span>Brand Asset & Style Guide Creator</span>
+                            <span class="agent-tag" style="background-color: var(--in-progress); color: white; padding: 0.2rem 0.5rem; border-radius: 3px; font-size: 0.8rem;">GPT-5 mini</span>
+                        </div>
+                        <div class="sub-agent">
+                            <span>SOP & Internal Document Writer</span>
+                            <span class="agent-tag" style="background-color: #6b7280; color: white; padding: 0.2rem 0.5rem; border-radius: 3px; font-size: 0.8rem;">GPT-4.1 nano</span>
+                        </div>
+                    </div>
+
+                    <!-- UI/UX Agent -->
+                    <div class="agent-card">
+                        <h4 class="agent-title"><i class="fas fa-paint-brush"></i> UI/UX Agent 🎨</h4>
+                        <div class="sub-agent">
+                            <span>Conversion Rate Optimizer</span>
+                            <span class="agent-tag" style="background-color: var(--success); color: white; padding: 0.2rem 0.5rem; border-radius: 3px; font-size: 0.8rem;">FREE</span>
+                        </div>
+                        <div class="sub-agent">
+                            <span>Landing Page & Flow Designer</span>
+                            <span class="agent-tag" style="background-color: var(--in-progress); color: white; padding: 0.2rem 0.5rem; border-radius: 3px; font-size: 0.8rem;">GPT-5 mini</span>
+                        </div>
+                        <div class="sub-agent">
+                            <span>Email & Klaviyo Template Designer</span>
+                            <span class="agent-tag" style="background-color: var(--in-progress); color: white; padding: 0.2rem 0.5rem; border-radius: 3px; font-size: 0.8rem;">GPT-5 mini</span>
+                        </div>
+                    </div>
+
+                    <!-- Website Design Agent -->
+                    <div class="agent-card">
+                        <h4 class="agent-title"><i class="fas fa-globe"></i> Website Design Agent 🌐</h4>
+                        <div class="sub-agent">
+                            <span>Shopify Page Builder</span>
+                            <span class="agent-tag" style="background-color: #8b5cf6; color: white; padding: 0.2rem 0.5rem; border-radius: 3px; font-size: 0.8rem;">DeepSeek V3.2</span>
+                        </div>
+                        <div class="sub-agent">
+                            <span>WooCommerce & WordPress Builder</span>
+                            <span class="agent-tag" style="background-color: #8b5cf6; color: white; padding: 0.2rem 0.5rem; border-radius: 3px; font-size: 0.8rem;">DeepSeek V3.2</span>
+                        </div>
+                        <div class="sub-agent">
+                            <span>SEO & Page Performance Optimizer</span>
+                            <span class="agent-tag" style="background-color: var(--success); color: white; padding: 0.2rem 0.5rem; border-radius: 3px; font-size: 0.8rem;">FREE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="agent-cost">
+                    <h4 style="color: var(--accent-gold); margin-bottom: 1rem;">Cost Summary</h4>
+                    <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                        <div><span style="color: var(--success); font-weight: 600;">2 FREE</span> agents</div>
+                        <div><span style="color: #6b7280; font-weight: 600;">1 nano</span> agent</div>
+                        <div><span style="color: var(--in-progress); font-weight: 600;">7 GPT-5 mini</span> agents</div>
+                        <div><span style="color: #8b5cf6; font-weight: 600;">2 DeepSeek</span> agents</div>
+                    </div>
+                    <div style="margin-top: 1rem; font-size: 1.2rem; color: var(--accent-gold);">
+                        Total: <strong>12 agents</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cross-Department Connections -->
+    <section id="connections" class="section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-project-diagram"></i> Cross-Department Connections</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: var(--text-secondary);">How Design serves other departments</p>
+            
+            <div class="connections-grid">
+                <div class="connection-card">
+                    <div class="connection-from">Customer Dept</div>
+                    <div class="connection-to">→ email banners, welcome kits, apology templates</div>
+                </div>
+                
+                <div class="connection-card">
+                    <div class="connection-from">Marketing</div>
+                    <div class="connection-to">→ social content, landing pages, ad creatives</div>
+                </div>
+                
+                <div class="connection-card">
+                    <div class="connection-from">Operations</div>
+                    <div class="connection-to">→ SOPs, handbooks, process docs</div>
+                </div>
+                
+                <div class="connection-card">
+                    <div class="connection-from">Lex</div>
+                    <div class="connection-to">→ page redesigns, brand guides, pitch decks, SEO audits</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Implementation Timeline -->
+    <section id="timeline" class="section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Implementation Phases</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: var(--text-secondary);">Strategic rollout over 5 phases</p>
+            
+            <div class="timeline">
+                <div class="phase">
+                    <h3 class="phase-title">Phase 1: Foundation</h3>
+                    <p>• Name dept head</p>
+                    <p>• Build Brand Style Guides</p>
+                    <div class="phase-status" style="background-color: var(--todo);">TODO</div>
+                </div>
+                
+                <div class="phase">
+                    <h3 class="phase-title">Phase 2: Document & UI/UX</h3>
+                    <p>• Build template libraries</p>
+                    <p>• Sales proposal templates</p>
+                    <p>• CRO audits for Crown NET30 + GoodNeon NET60</p>
+                    <div class="phase-status" style="background-color: var(--todo);">TODO</div>
+                </div>
+                
+                <div class="phase">
+                    <h3 class="phase-title">Phase 3: Website</h3>
+                    <p>• Page redesigns</p>
+                    <p>• Landing page builds</p>
+                    <p>• Shopify & WooCommerce optimization</p>
+                    <div class="phase-status" style="background-color: var(--todo);">TODO</div>
+                </div>
+                
+                <div class="phase">
+                    <h3 class="phase-title">Phase 4: Image & Email</h3>
+                    <p>• Connect image generation tools</p>
+                    <p>• Build 35 email templates (5 types × 7 businesses)</p>
+                    <p>• Product mockup workflows</p>
+                    <div class="phase-status" style="background-color: var(--todo);">TODO</div>
+                </div>
+                
+                <div class="phase">
+                    <h3 class="phase-title">Phase 5: SEO & Performance</h3>
+                    <p>• Keyword research & implementation</p>
+                    <p>• Core Web Vitals optimization</p>
+                    <p>• Technical SEO audits</p>
+                    <div class="phase-status" style="background-color: var(--todo);">TODO</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Priority Builds -->
+    <section id="priorities" class="section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-tasks"></i> Priority Builds Tracker</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: var(--text-secondary);">Top priority items to execute</p>
+            
+            <div class="priority-grid">
+                <div class="priority-item">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div class="priority-number">1</div>
+                        <div>Build all 7 Brand Style Guides</div>
+                    </div>
+                    <div class="priority-status" style="background-color: var(--todo);">TODO</div>
+                </div>
+                
+                <div class="priority-item">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div class="priority-number">2</div>
+                        <div>CRO audit: Crown NET30 + GoodNeon NET60</div>
+                    </div>
+                    <div class="priority-status" style="background-color: var(--todo);">TODO</div>
+                </div>
+                
+                <div class="priority-item">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div class="priority-number">3</div>
+                        <div>Crown NET30 landing page redesign</div>
+                    </div>
+                    <div class="priority-status" style="background-color: var(--todo);">TODO</div>
+                </div>
+                
+                <div class="priority-item">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div class="priority-number">4</div>
+                        <div>GoodNeon NET60 landing page</div>
+                    </div>
+                    <div class="priority-status" style="background-color: var(--todo);">TODO</div>
+                </div>
+                
+                <div class="priority-item">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div class="priority-number">5</div>
+                        <div>Coconut ambassador program page (Shopify)</div>
+                    </div>
+                    <div class="priority-status" style="background-color: var(--todo);">TODO</div>
+                </div>
+                
+                <div class="priority-item">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div class="priority-number">6</div>
+                        <div>35 email templates (5 types × 7 businesses)</div>
+                    </div>
+                    <div class="priority-status" style="background-color: var(--todo);">TODO</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Universal Design Rules -->
+    <section id="rules" class="section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-bolt"></i> Universal Design Rules</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: var(--text-secondary);">Non-negotiable standards for all outputs</p>
+            
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <div class="rule-text">Brand Vault is law — check before every output</div>
+                </div>
+                
+                <div class="rule-card">
+                    <div class="rule-text">Every output ready to use — no placeholders</div>
+                </div>
+                
+                <div class="rule-card">
+                    <div class="rule-text">Mobile first for consumer brands</div>
+                </div>
+                
+                <div class="rule-card">
+                    <div class="rule-text">WCAG AA accessibility required</div>
+                </div>
+                
+                <div class="rule-card">
+                    <div class="rule-text">Images under 200KB for email, WebP for web</div>
+                </div>
+                
+                <div class="rule-card">
+                    <div class="rule-text">Human approval gates for published pages, ads, client docs, brand guides</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dependencies -->
+    <section id="dependencies" class="section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-link"></i> Dependencies</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: var(--text-secondary);">Required before full launch</p>
+            
+            <div class="deps-list">
+                <div class="dep-item">
+                    <div class="dep-checkbox"><i class="fas fa-circle"></i></div>
+                    <div class="dep-text">Lex names the dept head</div>
+                </div>
+                
+                <div class="dep-item">
+                    <div class="dep-checkbox"><i class="fas fa-circle"></i></div>
+                    <div class="dep-text">Image generation tool (Midjourney/DALL-E/Firefly)</div>
+                </div>
+                
+                <div class="dep-item">
+                    <div class="dep-checkbox"><i class="fas fa-circle"></i></div>
+                    <div class="dep-text">Access to all 7 site admin panels</div>
+                </div>
+                
+                <div class="dep-item">
+                    <div class="dep-checkbox"><i class="fas fa-circle"></i></div>
+                    <div class="dep-text">Klaviyo template builder access</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-powered">Powered by Jackie ⚡</div>
+            <div class="footer-updated">Last updated: March 18, 2026</div>
+        </div>
+    </footer>
+</body>
+</html>
